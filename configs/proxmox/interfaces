@@ -16,7 +16,7 @@ iface enxWAN0000000000 inet manual
 
 iface wlp3s0 inet manual
 
-$ Main trunk: guests choose a VLAN with a tag.
+# Main trunk: guests choose a VLAN with a tag.
 
 auto vmbr0
 iface vmbr0 inet manual
