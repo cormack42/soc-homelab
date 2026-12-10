@@ -45,10 +45,18 @@ iface vmbr40 inet manual
     ovs_type OVSBridge
     ovs_ports enxVLAN4000000000 erspan1
 
+# The attack lab USB adapter needs its own stanza to rejoin vmbr40 at boot.
+auto enxVLAN4000000000
+iface enxVLAN4000000000 inet manual
+    ovs_type OVSPort
+    ovs_bridge vmbr40
+
 # GRE tunnel to the Security Onion sensor (named erspan1, but plain GRE).
+# post-up rebuilds the mirror at everyboot; OVS mirrors don't survive boot on their own.
 auto erspan1
 iface erspan1
     ovs_type OVSTunnel
     ovs_bridge vmbr40
     ovs_tunnel_type gre
     ovs_tunnel_options options:remote_ip=192.168.50.10 options:key=1
+    post-up ovs-vsctl clear bridge vmbr40 mirrors; ovs-vsctl -- --id=@out get port erspan1 -- --id=@m create mirror name=vlan40-mirror select-all=true output-port=@out -- set bridge vmbr40 mirrors=@m
