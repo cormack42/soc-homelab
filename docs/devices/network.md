@@ -35,8 +35,9 @@ ISP modem -> Flint 2 -> **TP-Link** (trunk: VLANs 10, 20, 30, 40) -> everything 
 | Port | Connected to | VLAN |
 |------|--------------|------|
 | 1 | Management access only (normally empty) | 1 |
-| 4 | Proxmox USB adapter (attack lab bridge `vmbr40` | 40 | 
+| 4 | Proxmox USB adapter (attack lab bridge) `vmbr40` | 40 | 
 | 8 | TP-link port 4 | Trunk 10, 40 |
+
 Trunk ports accept tagged frames only, and every other port carries a single VLAN untagged. VLAN 50 (management) exists only on the switch and OPNsense; it isn't on the Flint uplink or on Wi-Fi, so management is wired-only by design.
 
 ## What it carries
