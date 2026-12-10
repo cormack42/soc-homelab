@@ -45,6 +45,7 @@ VMs have their own kernel, so they're used for Windows, OPNsense (FreeBSD), and 
 - Attack lab traffic is mirrored to Security Onion over the GRE tunnel.
 - Every Guest except the Windows endpoint starts automatically at boot. The Windows VM only runs during test sessions.
 - A scheduled job backs every guest each Sunday and keeps the last two copies
+- The attack lab adapter and the mirror are rebuilt automatically at every boot from the network config. Tested with a full reboot of the host and sensor, 12/10/2026. 
 
   ## Design choices
 
