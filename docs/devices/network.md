@@ -60,16 +60,16 @@ Five VLANs. Subnets and gateways are in [Architecture](../architecture.md#natwor
 
 ## Design choices
 
--**Two switches instead of one bigger switch:** the TP-Link ran out of ports, so the Netgear was added downstream on a trunk. Only VLANs 10 and 40 cross that link.
--**Tagged-only trunks:** trunk ports drop untagged frames, so a device plugged into a trunk port doesn't land on any VLAN by default.
--**Mirror on the core switch:** almost all lab traffic crosses the TP-Link, so one mirror session covers most of the network. VM-to-VM traffic is covered separately, see [Proxmox](proxmox.md).
--**Save, then export:** TP-Link changes apply live but are lost on power loss unless saved to the startup config. After a power outage reverted ta trunk change, every change is now saved and exported.
+- **Two switches instead of one bigger switch:** the TP-Link ran out of ports, so the Netgear was added downstream on a trunk. Only VLANs 10 and 40 cross that link.
+- **Tagged-only trunks:** trunk ports drop untagged frames, so a device plugged into a trunk port doesn't land on any VLAN by default.
+- **Mirror on the core switch:** almost all lab traffic crosses the TP-Link, so one mirror session covers most of the network. VM-to-VM traffic is covered separately, see [Proxmox](proxmox.md).
+- **Save, then export:** TP-Link changes apply live but are lost on power loss unless saved to the startup config. After a power outage reverted ta trunk change, every change is now saved and exported.
 
 ## Known limitations
 
 <!-- Design-level only. -->
--**VLAN 10 isn't behind OPNsense.** The Flint 2 routes the Personal VLAN, so OPNsense rules only filter the lab VLANs, not home traffic.
--**One mirror port, seven sources.** At peak, mirrored traffic can exceed what a single 1 Gbps port can carry, and the switch drops the excess before the sensor sees it. 
+- **VLAN 10 isn't behind OPNsense.** The Flint 2 routes the Personal VLAN, so OPNsense rules only filter the lab VLANs, not home traffic.
+- **One mirror port, seven sources.** At peak, mirrored traffic can exceed what a single 1 Gbps port can carry, and the switch drops the excess before the sensor sees it. 
 
 
 
